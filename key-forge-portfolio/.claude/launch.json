@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "key-forge",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "serve", "-l", "5599", "D:/ClaudeProjects/key-forge-portfolio"],
+      "port": 5599
+    }
+  ]
+}
