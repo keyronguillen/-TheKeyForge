@@ -15,9 +15,10 @@ Plain **HTML + CSS + JS**, no build step. Just open `index.html` or serve the fo
 
 ## Features
 - **Two colour themes** (`forge-dark` ⇄ `creme-light`) toggled from the header, remembered in `localStorage`
-- **Google Translate** widget limited to EN / ES / PT
+- **Two languages**: English in `/` (`index.html`), Spanish in `/es/` (`es/index.html`). Any text change goes in both files
+- **Self-hosted fonts** (Inter, Sora) in `assets/fonts/`; no third-party requests
 - **Live time zones**: Costa Rica, US (New York), Malta
-- **GDPR**: privacy modal + cookie banner; contact form stores nothing — it opens WhatsApp
+- **GDPR**: privacy modal, no cookies; contact form stores nothing — it opens WhatsApp
 - **WhatsApp contact form** → `wa.me/35677012748` with the message pre-filled
 - **Hidden admin login** (footer `·`) — placeholder for a future client-management system
 

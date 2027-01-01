@@ -16,13 +16,11 @@
   <meta property="og:description" content="Azure · CI/CD · Kubernetes · Secure DevOps · D365 F&O. Build once, reuse." />
   <meta property="og:type" content="website" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
-    rel="stylesheet" />
+  <link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -45,9 +43,6 @@
       </nav>
 
       <div class="header-tools">
-        <!-- Google Translate mount -->
-        <div id="google_translate_element" class="gt-mount" title="Translate"></div>
-
         <!-- Theme toggle: swaps the two colour versions -->
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch colour theme" title="Switch theme">
           <span class="theme-icon-dark" aria-hidden="true">☾</span>
@@ -376,7 +371,7 @@
 
           <!-- Time zone converter -->
           <div class="tz-box" aria-label="Local times">
-            <h4 data-i18n="tz_title">Live time zones</h4>
+            <h3 data-i18n="tz_title">Live time zones</h3>
             <div class="tz-grid">
               <div class="tz-cell"><span class="tz-label">🇨🇷 Costa Rica</span><span class="tz-clock"
                   data-tz="America/Costa_Rica">—</span></div>
@@ -455,37 +450,11 @@
         <p>This page does not collect, store or process any personal data. There is no contact
           form — all communication and engagements are handled through UpWork, under UpWork's own
           privacy policy and Terms of Service.</p>
-        <p>The only third-party service used here is Google Translate, which may set cookies to
-          provide translations. No analytics or tracking is used on this site.</p>
+        <p>No cookies, analytics or tracking are used on this site.</p>
       </div>
     </div>
   </div>
 
-  <!-- Cookie / consent banner (GDPR) -->
-  <div id="cookieBanner" class="cookie-banner" hidden>
-    <p data-i18n="cookie_text">
-      This site uses Google Translate, which may set cookies. No tracking or analytics is used.
-    </p>
-    <div class="cookie-actions">
-      <button id="cookieAccept" class="btn btn-primary btn-sm" data-i18n="cookie_accept">Got it</button>
-      <a href="#privacy" class="btn btn-ghost btn-sm" data-i18n="cookie_more">Privacy</a>
-    </div>
-  </div>
-
-  <!-- Google Translate init (must be global before the script loads) -->
-  <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: 'en',
-        includedLanguages: 'en,es,pt',
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, 'google_translate_element');
-    }
-  </script>
-  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-  <script src="js/main.js"></script>
 </body>
 
 </html>

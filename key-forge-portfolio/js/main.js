@@ -8,6 +8,27 @@
 
   var WHATSAPP_NUMBER = "35677012748"; // +356 77012748 (digits only for wa.me)
 
+  /* ---------- Texts per page language (en in /, es in /es/) ---------- */
+  var TEXTS = {
+    en: {
+      missing: "Please complete name, email and message.",
+      badEmail: "Please enter a valid email address.",
+      consent: "Please accept the Privacy Notice to continue.",
+      intro: "Hi Keyron, I'd like to get in touch via The Key Forge.",
+      name: "Name", email: "Email", company: "Company", message: "Message",
+      admin: "Admin area — coming soon."
+    },
+    es: {
+      missing: "Completa nombre, correo y mensaje.",
+      badEmail: "Escribe un correo electrónico válido.",
+      consent: "Acepta el aviso de privacidad para continuar.",
+      intro: "Hola, Keyron. Te escribo desde The Key Forge.",
+      name: "Nombre", email: "Correo", company: "Empresa", message: "Mensaje",
+      admin: "Área de administración: próximamente."
+    }
+  };
+  var t = TEXTS[document.documentElement.lang] || TEXTS.en;
+
   /* ---------- Year ---------- */
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -100,26 +121,26 @@
       var consent = form.consent.checked;
 
       if (!name || !email || !message) {
-        showFormError("Please complete name, email and message.");
+        showFormError(t.missing);
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showFormError("Please enter a valid email address.");
+        showFormError(t.badEmail);
         return;
       }
       if (!consent) {
-        showFormError("Please accept the Privacy Notice to continue.");
+        showFormError(t.consent);
         return;
       }
 
       var lines = [
-        "Hi Keyron, I'd like to get in touch via The Key Forge.",
+        t.intro,
         "",
-        "Name: " + name,
-        "Email: " + email
+        t.name + ": " + name,
+        t.email + ": " + email
       ];
-      if (company) lines.push("Company: " + company);
-      lines.push("", "Message:", message);
+      if (company) lines.push(t.company + ": " + company);
+      lines.push("", t.message + ":", message);
 
       var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
       window.open(url, "_blank", "noopener");
@@ -133,37 +154,23 @@
   function closeModal() { if (privacyModal) privacyModal.hidden = true; }
 
   document.addEventListener("click", function (e) {
-    var t = e.target;
+    var el = e.target;
     // Any link/anchor pointing at #privacy opens the modal
-    var anchor = t.closest ? t.closest('a[href="#privacy"]') : null;
+    var anchor = el.closest ? el.closest('a[href="#privacy"]') : null;
     if (anchor) { e.preventDefault(); openModal(); return; }
-    if (t.hasAttribute && t.hasAttribute("data-close")) { closeModal(); }
-    if (t === privacyModal) { closeModal(); } // click backdrop
+    if (el.hasAttribute && el.hasAttribute("data-close")) { closeModal(); }
+    if (el === privacyModal) { closeModal(); } // click backdrop
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeModal();
   });
-
-  /* ---------- GDPR: cookie banner ---------- */
-  var COOKIE_KEY = "kf-cookie-ok";
-  var cookieBanner = document.getElementById("cookieBanner");
-  var cookieAccept = document.getElementById("cookieAccept");
-  try {
-    if (cookieBanner && !localStorage.getItem(COOKIE_KEY)) cookieBanner.hidden = false;
-  } catch (e) {}
-  if (cookieAccept) {
-    cookieAccept.addEventListener("click", function () {
-      try { localStorage.setItem(COOKIE_KEY, "1"); } catch (e) {}
-      if (cookieBanner) cookieBanner.hidden = true;
-    });
-  }
 
   /* ---------- Hidden admin login (future client-management system) ---------- */
   var adminLogin = document.getElementById("adminLogin");
   if (adminLogin) {
     adminLogin.addEventListener("click", function () {
       // Placeholder for the future private admin/client-management area.
-      alert("Admin area — coming soon.");
+      alert(t.admin);
     });
   }
 })();
