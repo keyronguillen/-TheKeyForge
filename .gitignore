@@ -144,3 +144,6 @@ vite.config.ts.timestamp-*
 
 # Allow the committed production API URL for the CAB-Sessions frontend (public, not a secret)
 !CAB-Sessions/frontend/.env.production
+
+# Claude Code local settings (per machine, may contain commands with credentials)
+.claude/settings.local.json
