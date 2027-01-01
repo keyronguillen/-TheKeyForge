@@ -9,6 +9,7 @@ Plain **HTML + CSS + JS**, no build step. Just open `index.html` or serve the fo
 - **Landing (Hero)** — name, role, tagline + at-a-glance card
 - **Experience** — timeline built from the resume (KPMG, IBM, Promerica, GBS, Babel) + education & certs
 - **Services** — organized by the problem they solve; no prices published
+- **Certifications** — cards from [`data/certifications.json`](data/certifications.json). Add an entry there; it shows only with `"status": "earned"` and an `https` link in `url`. Dates are `YYYY-MM-DD`; `expires` and `image` are optional
 - **Clients** — *placeholder / TBD* (logos + case studies later)
 - **About Me** — contact, live time zones, WhatsApp contact form
 - **Blog** — hidden future community section (in markup, `hidden-feature` class)

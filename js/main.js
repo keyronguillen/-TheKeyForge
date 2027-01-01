@@ -16,7 +16,8 @@
       consent: "Please accept the Privacy Notice to continue.",
       intro: "Hi Keyron, I'd like to get in touch via The Key Forge.",
       name: "Name", email: "Email", company: "Company", message: "Message",
-      admin: "Admin area — coming soon."
+      admin: "Admin area — coming soon.",
+      earned: "Earned", expires: "Valid until", verify: "Verify credential"
     },
     es: {
       missing: "Completa nombre, correo y mensaje.",
@@ -24,7 +25,8 @@
       consent: "Acepta el aviso de privacidad para continuar.",
       intro: "Hola, Keyron. Te escribo desde The Key Forge.",
       name: "Nombre", email: "Correo", company: "Empresa", message: "Mensaje",
-      admin: "Área de administración: próximamente."
+      admin: "Área de administración: próximamente.",
+      earned: "Obtenida", expires: "Válida hasta", verify: "Verificar credencial"
     }
   };
   var t = TEXTS[document.documentElement.lang] || TEXTS.en;
@@ -94,6 +96,53 @@
   if (clocks.length) {
     tickClocks();
     setInterval(tickClocks, 1000);
+  }
+
+  /* ---------- Certifications (data/certifications.json) ---------- */
+  var certGrid = document.getElementById("certGrid");
+
+  function formatDate(iso) {
+    return new Intl.DateTimeFormat(document.documentElement.lang, {
+      day: "numeric", month: "long", year: "numeric", timeZone: "UTC"
+    }).format(new Date(iso));
+  }
+  function addEl(parent, tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+  function renderCert(c) {
+    var card = addEl(certGrid, "article", "card cert" + (c.featured ? " cert--featured" : ""));
+    if (c.image) {
+      var img = addEl(card, "img", "cert-img");
+      img.src = c.image; img.alt = ""; img.width = 96; img.height = 96; img.loading = "lazy";
+    } else {
+      addEl(card, "span", "cert-code", c.code || c.issuer);
+    }
+    var body = addEl(card, "div", "cert-body");
+    addEl(body, "h3", "", c.name + (c.image && c.code ? " (" + c.code + ")" : ""));
+    addEl(body, "p", "", c.issuer + " · " + t.earned + ": " + formatDate(c.date) +
+      (c.expires ? " · " + t.expires + ": " + formatDate(c.expires) : ""));
+    var link = addEl(body, "a", "cert-link", t.verify + " →");
+    link.href = c.url; link.target = "_blank"; link.rel = "noopener";
+    link.setAttribute("aria-label", t.verify + ": " + c.name);
+  }
+
+  if (certGrid && window.fetch) {
+    fetch("/data/certifications.json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (list) {
+        // Only earned certifications with a verifiable link are ever shown
+        var valid = list.filter(function (c) {
+          return c.status === "earned" && /^https:\/\//.test(c.url);
+        });
+        if (!valid.length) return;
+        valid.forEach(renderCert);
+        document.querySelectorAll("[data-certs]").forEach(function (n) { n.hidden = false; });
+      })
+      .catch(function () { /* section stays hidden */ });
   }
 
   /* ---------- Contact form -> WhatsApp ---------- */
