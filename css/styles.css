@@ -132,6 +132,7 @@ a { color: inherit; text-decoration: none; }
 
 .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: .78rem; font-weight: 700; color: var(--accent); margin: 0 0 .6rem; }
 .hero-title { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
+.hero-title--long { font-size: clamp(1.9rem, 4vw, 2.9rem); text-wrap: balance; }
 .hero-role { font-weight: 600; color: var(--role); font-size: 1.05rem; margin: 0 0 1rem; }
 .hero-lead { color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
 .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; margin: 1.6rem 0 1.3rem; }
@@ -150,7 +151,7 @@ a { color: inherit; text-decoration: none; }
 .section-alt { background: var(--bg-alt); }
 .section-head { max-width: 640px; margin: 0 auto 2.4rem; text-align: center; }
 .section-head--left { margin-inline: 0; text-align: left; }
-.section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
+.section-head h2 { text-wrap: balance; font-size: clamp(1.8rem, 3.5vw, 2.5rem); }
 .section-sub { color: var(--muted); }
 
 /* ---------- Timeline ---------- */
@@ -204,6 +205,17 @@ a { color: inherit; text-decoration: none; }
 .tz-cell { display: flex; flex-direction: column; gap: .2rem; }
 .tz-label { font-size: .78rem; color: var(--muted); }
 .tz-clock { font-family: "Sora", sans-serif; font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Services ---------- */
+.svc-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.svc-card { display: flex; flex-direction: column; }
+.svc-card h3 { margin-bottom: .6rem; text-wrap: balance; }
+.svc-card p { margin: 0; }
+.svc-card .svc-symptom { color: var(--text); font-weight: 500; margin-bottom: .7rem; }
+.svc-card--cta { border-color: var(--accent); }
+.svc-card--cta .btn { margin-top: auto; align-self: flex-start; }
+.svc-card--cta p { margin-bottom: 1.2rem; }
+section[id], #contactForm { scroll-margin-top: 100px; }
 
 /* ---------- Form ---------- */
 .about-form form { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; box-shadow: var(--shadow); }

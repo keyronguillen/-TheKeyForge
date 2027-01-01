@@ -84,6 +84,8 @@
 
       <nav class="main-nav" id="mainNav" aria-label="Primary">
         <a href="#hero" data-i18n="nav_home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#hero-exp">Experience</a>
         <a href="#clients" data-i18n="nav_clients">Clients</a>
         <a href="#about" data-i18n="nav_about">About Me</a>
         <!-- Hidden future community blog — unhide by removing the "hidden-feature" class -->
@@ -110,19 +112,13 @@
     <section id="hero" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero_eyebrow">DevOps Architect · Release Manager</p>
-          <h1 class="hero-title">Keyron Guillén Porras</h1>
-          <p class="hero-role">
-            DevOps Architect · Microsoft Azure · F&amp;O D365 · Full-Stack Developer
-          </p>
-          <p class="hero-lead" data-i18n="hero_lead">
-            I design, automate, and scale cloud-native infrastructure. 6+ years across
-            banking, fintech, iGaming, and enterprise software — from CI/CD pipelines and
-            Kubernetes to secure, audit-ready release management. Build once, reuse.
-          </p>
+          <p class="eyebrow">Keyron Guillén Porras · DevOps Architect</p>
+          <h1 class="hero-title hero-title--long">I fix the pipelines, infrastructure and boards that slow your team down</h1>
+          <p class="hero-role">Azure · CI/CD · Infrastructure as code · Cloud migration</p>
+          <p class="hero-lead">6+ years in banking, fintech, iGaming and enterprise software. I find what is failing, fix it, and leave it documented so your team can run it without me.</p>
           <div class="hero-cta">
-            <a href="#about" class="btn btn-primary" data-i18n="hero_cta_primary">Let's work together</a>
-            <a href="#hero-exp" class="btn btn-ghost" data-i18n="hero_cta_secondary">See my experience</a>
+            <a href="#contactForm" class="btn btn-primary">Talk through your case</a>
+            <a href="#services" class="btn btn-ghost">See what I fix</a>
           </div>
           <ul class="hero-badges" aria-label="Core skills">
             <li>Azure</li>
@@ -144,6 +140,50 @@
               Secure DevOps · CI/CD at scale</span></div>
           <a class="hero-card-link" href="#about" data-i18n="glance_contact">Contact & availability →</a>
         </aside>
+      </div>
+    </section>
+
+    <!-- ============================ SERVICES ============================ -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Services</p>
+          <h2>What is slowing you down?</h2>
+          <p class="section-sub">Start from the problem, not the tool. These are the ones I work on.</p>
+        </header>
+
+        <div class="cards-grid svc-grid">
+          <article class="card svc-card">
+            <h3>Manual or fragile pipelines</h3>
+            <p class="svc-symptom">Every release depends on one person and a list of manual steps.</p>
+            <p>I redesign CI/CD with quality gates, approvals and a way back when something fails.</p>
+          </article>
+          <article class="card svc-card">
+            <h3>Architecture nobody can explain</h3>
+            <p class="svc-symptom">The diagram is out of date and the knowledge lives in two people’s heads.</p>
+            <p>I map what you really have, simplify it and document the decisions behind it.</p>
+          </article>
+          <article class="card svc-card">
+            <h3>Boards and dashboards no one trusts</h3>
+            <p class="svc-symptom">Work is hard to follow, repos have no rules and dashboards answer nothing.</p>
+            <p>I restructure boards, repos and dashboards around the questions your team needs answered.</p>
+          </article>
+          <article class="card svc-card">
+            <h3>Infrastructure as code out of control</h3>
+            <p class="svc-symptom">Duplicated modules, manual changes, or a tool nobody remembers choosing.</p>
+            <p>I clean up your IaC and help you decide which tool fits, and when not to use one.</p>
+          </article>
+          <article class="card svc-card">
+            <h3>On-premise to cloud migration</h3>
+            <p class="svc-symptom">You need to move without stopping the business or losing control of cost.</p>
+            <p>I plan the move in stages, with tests, security and a rollback plan for each one.</p>
+          </article>
+          <article class="card svc-card svc-card--cta">
+            <h3>Is yours not on the list?</h3>
+            <p>Tell me about your case and I’ll send you a proposal.</p>
+            <a href="#contactForm" class="btn btn-primary">Talk through your case</a>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -261,27 +301,6 @@
         </div>
       </div>
     </section>
-
-    <!-- ============================ SERVICES (TBD) ============================ -->
-    <!-- <section id="services" class="section section-alt">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow" data-i18n="svc_eyebrow">What I offer</p>
-          <h2 data-i18n="svc_title">Services</h2>
-          <p class="section-sub" data-i18n="svc_sub">
-            Solo sponsorship &amp; consulting. Detailed packages are being finalized — here's the
-            direction. Reach out and let's scope your engagement.
-          </p>
-        </header>
-
-        <div class="cards-grid">
-          <article class="card"><h3>Azure &amp; Cloud Architecture</h3><p>Azure-first landing zones, IaC, and cost-aware, secure infrastructure.</p><span class="tag" data-i18n="tbd">Details coming soon</span></article>
-          <article class="card"><h3>CI/CD &amp; Release Management</h3><p>Azure DevOps / GitHub pipelines, D365 F&amp;O One Version, "build once, reuse".</p><span class="tag" data-i18n="tbd">Details coming soon</span></article>
-          <article class="card"><h3>Kubernetes &amp; SRE</h3><p>Containerized microservices, observability, incident response, reliability.</p><span class="tag" data-i18n="tbd">Details coming soon</span></article>
-          <article class="card"><h3>Secure DevOps &amp; Compliance</h3><p>Audit-ready delivery, governance, and quality gates for regulated industries.</p><span class="tag" data-i18n="tbd">Details coming soon</span></article>
-        </div>
-      </div>
-    </section> -->
 
     <!-- ============================ CLIENTS (TBD) ============================ -->
     <section id="clients" class="section">
@@ -420,6 +439,8 @@
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="#hero" data-i18n="nav_home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#hero-exp">Experience</a>
         <a href="#clients" data-i18n="nav_clients">Clients</a>
         <a href="#about" data-i18n="nav_about">About Me</a>
         <a href="#privacy" data-i18n="footer_privacy">Privacy (GDPR)</a>
