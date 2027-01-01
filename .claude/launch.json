@@ -4,7 +4,7 @@
     {
       "name": "key-forge",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "serve", "-l", "5599", "D:/ClaudeProjects/key-forge-portfolio"],
+      "runtimeArgs": ["--yes", "serve", "-l", "5599", "."],
       "port": 5599
     }
   ]
